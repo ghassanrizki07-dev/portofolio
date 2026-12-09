@@ -250,7 +250,7 @@
       background: radial-gradient(circle at 50% 25%, rgba(0, 195, 239, 0.16), #0a1929 75%);
     }
 
-    /* Bingkai Screenshot Pratinjau Aplikasi */
+    /* Bingkai Screenshot Pratinjau Aplikasi & Carousel */
     .screenshot-frame {
       position: relative;
       border-radius: 10px;
@@ -263,7 +263,33 @@
 
     .screenshot-frame:hover {
       border-color: var(--cyan);
-      transform: translateY(-2px);
+    }
+
+    .carousel-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background-color: rgba(7, 19, 33, 0.84);
+      border: 1px solid rgba(0, 195, 239, 0.45);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    .carousel-nav-btn:hover {
+      background-color: var(--cyan);
+      color: #051322;
+      border-color: var(--cyan);
+      transform: translateY(-50%) scale(1.06);
     }
 
     /* Tab Detail Halaman Proyek Khas RhythmShowcase */
@@ -274,6 +300,7 @@
       color: var(--muted);
       border-bottom: 2px solid transparent;
       transition: color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
     }
 
     .detail-tab:hover,
@@ -305,6 +332,7 @@
 
       <nav class="flex items-center gap-4 sm:gap-7 text-xs sm:text-sm">
         <a href="#proyek" onclick="navigateToSection(event, 'proyek')" class="rs-nav-link active" id="nav-proyek">Proyek</a>
+        <a href="#pengalaman" onclick="navigateToSection(event, 'pengalaman')" class="rs-nav-link" id="nav-pengalaman">Pengalaman</a>
         <a href="#tentang" onclick="navigateToSection(event, 'tentang')" class="rs-nav-link" id="nav-tentang">Tentang</a>
         <a href="#kontak" onclick="navigateToSection(event, 'kontak')" class="rs-nav-link" id="nav-kontak">Kontak</a>
         <span class="rs-avatar hidden sm:inline-grid" title="Ghassan Rizki Rusmana">G</span>
@@ -313,7 +341,7 @@
   </header>
 
   <!-- ========================================================================
-       [BLOK 3] TAMPILAN UTAMA (BERANDA: HERO + FOTO PROFIL, PROYEK, TENTANG, KONTAK)
+       [BLOK 3] TAMPILAN UTAMA (BERANDA: HERO, PROYEK, PENGALAMAN, TENTANG, KONTAK)
        ======================================================================== -->
   <main id="home-view" class="view-panel">
     <!-- 3A. HERO SECTION (IDENTITAS GHASSAN RIZKI RUSMANA + FOTO PROFIL) -->
@@ -387,10 +415,10 @@
           <!-- Filter Kategori Proyek -->
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="filterProjects('all')" data-cat="all" class="proj-filter-btn btn-rs-primary px-3.5 py-1.5 text-xs cursor-pointer">
-              Semua (2)
+              Semua (3)
             </button>
             <button type="button" onclick="filterProjects('web')" data-cat="web" class="proj-filter-btn btn-rs-secondary px-3.5 py-1.5 text-xs cursor-pointer">
-              Web App (1)
+              Web App (2)
             </button>
             <button type="button" onclick="filterProjects('akademik')" data-cat="akademik" class="proj-filter-btn btn-rs-secondary px-3.5 py-1.5 text-xs cursor-pointer">
               Riset &amp; Media (1)
@@ -399,11 +427,73 @@
         </div>
 
         <!-- Grid Kartu Proyek -->
-        <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
-    <!-- 3C. TENTANG SAYA & KEAHLIAN TEKNIS -->
+    <!-- 3C. PENGALAMAN NON-AKADEMIK -->
+    <section id="pengalaman" class="py-16 px-5 sm:px-8 border-b" style="border-color: var(--line);">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-8">
+          <p class="eyebrow">KEPEMIMPINAN &amp; ORGANISASI KAMPUS</p>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl mt-1">Pengalaman Non-Akademik</h2>
+        </div>
+
+        <div class="rs-card overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <!-- Kolom Foto Dokumentasi -->
+          <div class="lg:col-span-6 relative bg-[#0a1929] border-b lg:border-b-0 lg:border-r" style="border-color: var(--line);">
+            <div onclick="openSingleLightbox('assets/WhatsApp Image 2026-12-09 at 13.14.02.jpg', 'Pemimpin Upacara PKKMB & Perayaan HUT Kemerdekaan RI 17 Agustus 2026 — Pradita University')"
+                 class="w-full h-full min-h-[260px] sm:min-h-[320px] cursor-zoom-in relative group overflow-hidden">
+              <img
+                src="assets/WhatsApp Image 2026-12-09 at 13.14.02.jpg"
+                alt="Pemimpin Upacara PKKMB dan HUT RI 17 Agustus 2026 di Pradita University"
+                class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+              >
+              <span class="tag bright absolute bottom-3 right-3 backdrop-blur-sm">Klik untuk Perbesar ⤢</span>
+            </div>
+          </div>
+
+          <!-- Kolom Keterangan Pengalaman -->
+          <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="tag gold">PEMIMPIN UPACARA</span>
+                <span class="tag bright">PRADITA UNIVERSITY · 2026</span>
+              </div>
+
+              <h3 class="font-display font-bold text-xl sm:text-2xl leading-snug">
+                Pemimpin Upacara PKKMB &amp; Perayaan HUT RI 17 Agustus 2026
+              </h3>
+
+              <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--muted);">
+                Dipercaya bertugas sebagai <strong style="color: var(--text);">Pemimpin Upacara</strong> di lingkungan <strong style="color: var(--text);">Pradita University</strong> pada dua agenda resmi kampus, yaitu kegiatan <strong style="color: var(--text);">PKKMB (Pengenalan Kehidupan Kampus bagi Mahasiswa Baru)</strong> serta upacara peringatan <strong style="color: var(--text);">Hari Ulang Tahun Kemerdekaan Republik Indonesia ke-81 pada 17 Agustus 2026</strong>.
+              </p>
+
+              <ul class="space-y-2 text-xs sm:text-sm pt-1" style="color: var(--muted);">
+                <li class="flex items-start gap-2.5">
+                  <span style="color: var(--green); font-weight: 700;">+</span>
+                  <span>Memimpin jalannya barisan peserta dan tata urutan upacara resmi kampus dengan disiplin dan ketegasan</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span style="color: var(--green); font-weight: 700;">+</span>
+                  <span>Berkoordinasi langsung dengan tim paskibra, panitia pelaksana PKKMB, serta pimpinan universitas</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-3 border-t flex flex-wrap gap-1.5" style="border-color: var(--line);">
+              <span class="tag">Kepemimpinan</span>
+              <span class="tag">Kedisiplinan</span>
+              <span class="tag">Koordinasi Tim</span>
+              <span class="tag">PKKMB 2026</span>
+              <span class="tag">HUT RI 17 Agustus 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D. TENTANG SAYA & KEAHLIAN TEKNIS -->
     <section id="tentang" class="py-16 px-5 sm:px-8 border-b" style="border-color: var(--line);">
       <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         <div class="md:col-span-6 space-y-4">
@@ -413,7 +503,7 @@
             Saya adalah mahasiswa aktif Teknik Informatika di <strong style="color: var(--text);">PRADITA UNIVERSITY</strong>. Saya memiliki minat dalam pengembangan web dan game app.
           </p>
           <p class="text-sm leading-relaxed" style="color: var(--muted);">
-            Fokus utama saya adalah membangun sistem informasi berbasis web secara menyeluruh—mulai dari perancangan skema basis data relasional (MySQL &amp; Cloud DB), logika server yang aman, hingga antarmuka pengguna modern yang responsif di desktop maupun perangkat mobile.
+            Fokus utama saya adalah membangun sistem informasi berbasis web secara menyeluruh—mulai dari perancangan skema basis data relasional (MySQL), logika server yang aman, hingga antarmuka pengguna modern yang responsif di desktop maupun perangkat mobile.
           </p>
         </div>
 
@@ -432,7 +522,6 @@
                 <span class="tag">TypeScript</span>
                 <span class="tag">React</span>
                 <span class="tag">Next.js</span>
-                <span class="tag">Tailwind CSS</span>
               </div>
             </div>
 
@@ -447,8 +536,6 @@
                 <span class="tag">PHP 8 (PDO)</span>
                 <span class="tag">Node.js</span>
                 <span class="tag">MySQL</span>
-                <span class="tag">TiDB Cloud</span>
-                <span class="tag">REST API</span>
               </div>
             </div>
 
@@ -460,12 +547,10 @@
                 <span class="tag gold">Workflow</span>
               </h3>
               <div class="flex flex-wrap gap-1.5">
-                <span class="tag">Git</span>
                 <span class="tag">GitHub</span>
                 <span class="tag">Figma</span>
                 <span class="tag">Vercel</span>
-                <span class="tag">XAMPP / Laragon</span>
-                <span class="tag">Jest</span>
+                <span class="tag">XAMPP</span>
               </div>
             </div>
           </div>
@@ -473,7 +558,7 @@
       </div>
     </section>
 
-    <!-- 3D. KONTAK & KOLABORASI (GAYA PANEL RHYTHMSHOWCASE DENGAN AKSEN CYAN & GOLD) -->
+    <!-- 3E. KONTAK & KOLABORASI (GAYA PANEL RHYTHMSHOWCASE DENGAN AKSEN CYAN & GOLD) -->
     <section id="kontak" class="py-16 px-5 sm:px-8" style="background-color: var(--page-deep);">
       <div class="max-w-5xl mx-auto">
         <div class="rs-card p-7 sm:p-10 relative overflow-hidden" style="background: linear-gradient(135deg, var(--panel) 0%, var(--panel-2) 100%);">
@@ -552,16 +637,19 @@
             <p id="detail-long-desc" class="text-sm sm:text-base leading-relaxed whitespace-pre-line" style="color: var(--muted);"></p>
           </div>
 
-          <!-- Bagian Screenshot Tampilan Aplikasi (Hanya tampil jika proyek memiliki screenshot) -->
+          <!-- Bagian Screenshot Tampilan Aplikasi (Carousel / Slider Geser ke Samping) -->
           <div id="sec-screenshot-proyek" class="hidden rs-card p-6 space-y-4">
             <div class="flex items-center justify-between flex-wrap gap-2">
               <div>
-                <p class="eyebrow">ANTARMUKA APLIKASI</p>
-                <h2 class="font-display font-bold text-xl mt-0.5">Pratinjau Tampilan</h2>
+                <p id="detail-screenshots-eyebrow" class="eyebrow">ANTARMUKA APLIKASI</p>
+                <h2 id="detail-screenshots-heading" class="font-display font-bold text-xl mt-0.5">Pratinjau Tampilan</h2>
               </div>
-              <span class="tag bright">Klik untuk Perbesar</span>
+              <div class="flex items-center gap-2">
+                <span id="detail-screenshots-counter" class="tag gold hidden">1 / 2</span>
+                <span class="tag bright">Klik Gambar untuk Perbesar</span>
+              </div>
             </div>
-            <div id="detail-screenshots-grid" class="space-y-4"></div>
+            <div id="detail-screenshots-grid"></div>
           </div>
 
           <div id="sec-fitur-proyek" class="rs-card p-6 space-y-4">
@@ -594,7 +682,7 @@
           </div>
 
           <div class="rs-card p-6 space-y-3">
-            <h2 class="font-display font-bold text-base">Teknologi &amp; Tools</h2>
+            <h2 id="detail-tech-heading" class="font-display font-bold text-base">Teknologi &amp; Tools</h2>
             <div id="detail-tech-tags" class="flex flex-wrap gap-1.5"></div>
           </div>
         </aside>
@@ -612,6 +700,7 @@
       </a>
       <div class="flex items-center gap-5">
         <a href="#proyek" onclick="navigateToSection(event, 'proyek')" class="hover:text-[#00c3ef]">Proyek</a>
+        <a href="#pengalaman" onclick="navigateToSection(event, 'pengalaman')" class="hover:text-[#00c3ef]">Pengalaman</a>
         <a href="#tentang" onclick="navigateToSection(event, 'tentang')" class="hover:text-[#00c3ef]">Tentang</a>
         <a href="#kontak" onclick="navigateToSection(event, 'kontak')" class="hover:text-[#00c3ef]">Kontak</a>
       </div>
@@ -619,14 +708,22 @@
     </div>
   </footer>
 
-  <!-- Lightbox Modal untuk Memperbesar Screenshot -->
+  <!-- Lightbox Modal untuk Memperbesar Screenshot (Dengan Navigasi Geser Kiri/Kanan) -->
   <div id="lightbox-modal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center cursor-zoom-out">
     <div class="max-w-5xl w-full flex flex-col items-center gap-3" onclick="event.stopPropagation()">
-      <div class="w-full flex items-center justify-between text-xs text-slate-200">
+      <div class="w-full flex items-center justify-between text-xs text-slate-200 gap-3">
         <span id="lightbox-caption" class="font-semibold">Pratinjau Tampilan</span>
-        <button type="button" onclick="closeLightbox()" class="btn-rs-secondary px-3 py-1 text-xs cursor-pointer">Tutup ✕</button>
+        <div class="flex items-center gap-2">
+          <span id="lightbox-counter" class="tag gold hidden">1 / 2</span>
+          <button type="button" onclick="closeLightbox()" class="btn-rs-secondary px-3 py-1 text-xs cursor-pointer">Tutup ✕</button>
+        </div>
       </div>
-      <img id="lightbox-img" src="" alt="Pratinjau Layar Penuh" class="max-h-[82vh] w-auto rounded-xl border shadow-2xl" style="border-color: var(--line);">
+
+      <div class="relative w-full flex items-center justify-center">
+        <button type="button" id="lightbox-prev-btn" onclick="stepLightbox(-1)" class="carousel-nav-btn left-2 hidden" aria-label="Foto sebelumnya">‹</button>
+        <img id="lightbox-img" src="" alt="Pratinjau Layar Penuh" class="max-h-[80vh] w-auto rounded-xl border shadow-2xl" style="border-color: var(--line);">
+        <button type="button" id="lightbox-next-btn" onclick="stepLightbox(1)" class="carousel-nav-btn right-2 hidden" aria-label="Foto berikutnya">›</button>
+      </div>
     </div>
   </div>
 
@@ -653,6 +750,15 @@
         <path d="M51 56V43L61 40V53" stroke="#00c3ef" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="48.5" cy="56.5" r="3.5" fill="#00c3ef"/>
         <circle cx="58.5" cy="53.5" r="3.5" fill="#00c3ef"/>
+      </svg>
+    `;
+
+    const QUEUE_LOGO_SVG = `
+      <svg viewBox="0 0 120 120" class="w-16 h-16 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="12" y="12" width="96" height="96" rx="22" fill="#22c55e"/>
+        <path d="M52 74V42L78 36V68" stroke="#1e293b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="45" cy="75" r="8" fill="#6366f1"/>
+        <circle cx="71" cy="69" r="8" fill="#6366f1"/>
       </svg>
     `;
 
@@ -684,7 +790,11 @@
         screenshots: [
           {
             src: 'assets/Screenshot 2026-12-07 205733.png',
-            caption: 'Tampilan Antarmuka Portal Katalog & Detail RhythmShowcase'
+            caption: 'Tampilan Beranda & Katalog Lagu RhythmShowcase'
+          },
+          {
+            src: 'assets/Screenshot 2026-12-07 213229.png',
+            caption: 'Halaman Detail Lagu, Pemutar Video YouTube & Ulasan Komunitas'
           }
         ],
         features: [
@@ -703,6 +813,40 @@
         materials: []
       },
       {
+        id: 'queue-player',
+        category: 'web',
+        categoryLabel: 'WEB APP · STRUKTUR DATA',
+        coverClass: 'cover-green',
+        coverBg: '#121212',
+        logoImg: '',
+        fallbackType: 'queue',
+        icon: '▶',
+        title: 'Queue Player',
+        subtitle: 'Aplikasi Pemutar Lagu Berbasis Struktur Data FIFO (First-In First-Out)',
+        shortDesc: 'Aplikasi web pemutar musik yang mengimplementasikan struktur data Queue (FIFO) untuk mengelola antrean lagu secara berurutan, dilengkapi fitur tambah antrean dan pemutar media interaktif.',
+        longDesc: 'Queue Player adalah aplikasi web interaktif yang dirancang untuk mengimplementasikan konsep Struktur Data Queue (Antrean) dengan prinsip FIFO (First-In, First-Out) ke dalam pemutar lagu berbasis web.\n\nSetiap lagu yang ditambahkan oleh pengguna akan masuk ke bagian belakang antrean (Enqueue) dan diputar secara berurutan mulai dari lagu yang paling awal masuk (Dequeue), lengkap dengan tampilan daftar antrean aktif, status lagu yang sedang diputar, dan kontrol pemutar audio di bagian bawah layar.',
+        screenshots: [
+          {
+            src: 'assets/Screenshot 2026-12-09 131825.png',
+            caption: 'Tampilan Antarmuka Queue Player (Sedang Diputar & Daftar Antrean FIFO)'
+          }
+        ],
+        features: [
+          'Implementasi nyata struktur data Queue (FIFO: First-In First-Out) pada alur pemutaran lagu',
+          'Fitur Tambah ke Antrean (Enqueue) dan perpindahan otomatis ke lagu berikutnya (Dequeue)',
+          'Panel "Sedang Diputar" yang sinkron dengan indikator jumlah dan urutan "Daftar Antrean"',
+          'Pemutar media interaktif di bagian bawah layar dengan kontrol play/pause, next, dan progress bar'
+        ],
+        facts: [
+          { label: 'Kategori', value: 'Web App / Algoritma' },
+          { label: 'Konsep Utama', value: 'Queue (FIFO)' },
+          { label: 'Mata Kuliah', value: 'Struktur Data' },
+          { label: 'Tahun', value: '2026' }
+        ],
+        tech: ['HTML5', 'CSS3', 'JavaScript ES6', 'Struktur Data FIFO'],
+        materials: []
+      },
+      {
         id: 'kewarganegaraan',
         category: 'akademik',
         categoryLabel: 'RISET & MEDIA DIGITAL',
@@ -715,7 +859,14 @@
         subtitle: 'Analisis Komentar Negatif Digital & UU No. 1 Tahun 2024',
         shortDesc: 'Proyek Kewarganegaraan yang membahas tentang komentar negatif atau toxic dalam video Maudy Ayunda berjudul: Mindfullness in the Age of Badness.',
         longDesc: 'Proyek ini bertujuan untuk menganalisis fenomena komentar negatif atau toxic yang muncul pada kolom komentar video Maudy Ayunda berjudul "Mindfullness in the Age of Badness" ditinjau dari perspektif etika kewarganegaraan digital serta regulasi hukum siber di Indonesia (UU No. 1 Tahun 2024 tentang Informasi dan Transaksi Elektronik).\n\nHasil kajian didokumentasikan dan dipublikasikan ke dalam lima luaran utama yang dapat diakses langsung melalui tautan materi proyek di bawah: artikel Blog, dokumen Proposal, diskusi Podcast, konten Videografi, dan Laporan lengkap.',
-        screenshots: [],
+        screenshotsEyebrow: 'DOKUMENTASI MEDIA',
+        screenshotsHeading: 'Cuplikan Podcast',
+        screenshots: [
+          {
+            src: 'assets/podcast-kewarganegaraan.jpg',
+            caption: 'Cuplikan Diskusi Podcast Kewarganegaraan di Pradita University'
+          }
+        ],
         features: [
           'Identifikasi dan klasifikasi pola komentar negatif/toxic pada ruang diskusi digital',
           'Tinjauan normatif berdasarkan ketentuan UU No. 1 Tahun 2024 (ITE)',
@@ -738,6 +889,12 @@
       }
     ];
 
+    // State Carousel Pratinjau & Lightbox
+    let activeScreenshots = [];
+    let currentSlideIndex = 0;
+    let lightboxGallery = [];
+    let lightboxIndex = 0;
+
     // Render Kartu Proyek di Beranda
     function renderProjectCards(filter = 'all') {
       const grid = document.getElementById('project-grid');
@@ -745,22 +902,37 @@
 
       grid.innerHTML = list.map(proj => {
         const previewTags = proj.tech.slice(0, 3).map(t => `<span class="tag">${t}</span>`).join('');
-        const fallbackHtml = proj.fallbackType === 'warga'
-          ? `<div style="display:none;" class="w-full h-full flex-col items-center justify-center p-2 z-10 bg-white">${WARGA_BANNER_SVG}</div>`
-          : `<div style="display:none;" class="w-full h-full flex-col items-center justify-center p-4 z-10">
+        let fallbackHtml = '';
+
+        if (proj.fallbackType === 'warga') {
+          fallbackHtml = `<div style="display:none;" class="w-full h-full flex-col items-center justify-center p-2 z-10 bg-white">${WARGA_BANNER_SVG}</div>`;
+        } else if (proj.fallbackType === 'queue') {
+          fallbackHtml = `
+            <div class="w-full h-full flex flex-col items-center justify-center p-4 z-10">
+              ${QUEUE_LOGO_SVG}
+              <div class="font-display font-bold text-xs tracking-wider mt-2 text-white">
+                QUEUE <span style="color:#28c997;">PLAYER</span>
+              </div>
+            </div>
+          `;
+        } else {
+          fallbackHtml = `<div style="display:none;" class="w-full h-full flex-col items-center justify-center p-4 z-10">
                ${RHYTHM_LOGO_SVG}
                <div class="font-display font-bold text-xs tracking-wider mt-1.5">
                  <span style="color:#00c3ef;">RHYTHM</span> <span class="text-white">SHOWCASE</span>
                </div>
              </div>`;
+        }
 
         const coverInner = proj.logoImg
           ? `<img src="${proj.logoImg}" alt="${proj.title}" class="w-full h-full object-cover z-10" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
              ${fallbackHtml}`
-          : `<span class="text-3xl mb-1.5 z-10">${proj.icon}</span>
-             <small class="text-[10px] font-bold tracking-widest uppercase opacity-85 z-10">${proj.categoryLabel}</small>`;
+          : (proj.fallbackType === 'queue'
+              ? fallbackHtml
+              : `<span class="text-3xl mb-1.5 z-10">${proj.icon}</span>
+                 <small class="text-[10px] font-bold tracking-widest uppercase opacity-85 z-10">${proj.categoryLabel}</small>`);
 
-        const coverContainerStyle = proj.logoImg ? `style="background:${proj.coverBg || '#0a1929'};"` : '';
+        const coverContainerStyle = (proj.logoImg || proj.coverBg) ? `style="background:${proj.coverBg || '#0a1929'};"` : '';
 
         return `
           <article class="rs-card overflow-hidden flex flex-col justify-between">
@@ -780,7 +952,7 @@
                 ${previewTags}
               </div>
               <button type="button" onclick="openProjectDetail('${proj.id}')" class="text-xs font-bold inline-flex items-center gap-1 cursor-pointer bg-transparent border-0 p-0" style="color: var(--cyan);">
-                Lihat Detail &amp; Materi →
+                Lihat Detail →
               </button>
             </div>
           </article>
@@ -798,11 +970,113 @@
       renderProjectCards(cat);
     }
 
-    // Lightbox Screenshot
-    function openLightbox(src, caption) {
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox-caption').textContent = caption || 'Pratinjau Tampilan';
+    // Render Slider / Carousel Screenshot di Halaman Detail
+    function renderScreenshotCarousel() {
+      const container = document.getElementById('detail-screenshots-grid');
+      const counter = document.getElementById('detail-screenshots-counter');
+      if (!activeScreenshots.length) {
+        container.innerHTML = '';
+        counter.classList.add('hidden');
+        return;
+      }
+
+      const total = activeScreenshots.length;
+      const current = activeScreenshots[currentSlideIndex];
+
+      if (total > 1) {
+        counter.textContent = `${currentSlideIndex + 1} / ${total}`;
+        counter.classList.remove('hidden');
+      } else {
+        counter.classList.add('hidden');
+      }
+
+      const navButtons = total > 1 ? `
+        <button type="button" onclick="event.stopPropagation(); changeScreenshotSlide(-1)" class="carousel-nav-btn left-3" aria-label="Tampilan sebelumnya">‹</button>
+        <button type="button" onclick="event.stopPropagation(); changeScreenshotSlide(1)" class="carousel-nav-btn right-3" aria-label="Tampilan berikutnya">›</button>
+      ` : '';
+
+      const dotsHtml = total > 1 ? `
+        <div class="flex items-center justify-center gap-2 pt-1">
+          ${activeScreenshots.map((_, idx) => `
+            <button type="button"
+              onclick="goToScreenshotSlide(${idx})"
+              aria-label="Slide ${idx + 1}"
+              class="h-2 rounded-full transition-all cursor-pointer border-0 ${idx === currentSlideIndex ? 'w-6 bg-[#00c3ef]' : 'w-2 bg-[#203952] hover:bg-[#91a5b9]'}">
+            </button>
+          `).join('')}
+        </div>
+      ` : '';
+
+      container.innerHTML = `
+        <figure class="space-y-2.5">
+          <div class="screenshot-frame" onclick="openGalleryLightbox(currentSlideIndex)">
+            ${navButtons}
+            <img src="${current.src}" alt="${current.caption}" class="w-full h-auto block transition-opacity duration-200">
+          </div>
+          <figcaption class="text-xs flex items-center justify-between gap-2" style="color: var(--muted);">
+            <span>${current.caption}</span>
+            <span style="color: var(--cyan);">Perbesar ⤢</span>
+          </figcaption>
+          ${dotsHtml}
+        </figure>
+      `;
+    }
+
+    function changeScreenshotSlide(step) {
+      if (activeScreenshots.length <= 1) return;
+      currentSlideIndex = (currentSlideIndex + step + activeScreenshots.length) % activeScreenshots.length;
+      renderScreenshotCarousel();
+    }
+
+    function goToScreenshotSlide(index) {
+      if (index < 0 || index >= activeScreenshots.length) return;
+      currentSlideIndex = index;
+      renderScreenshotCarousel();
+    }
+
+    // Lightbox Screenshot (Mendukung Galeri Multi-Slide maupun Foto Tunggal)
+    function openGalleryLightbox(startIndex = 0) {
+      if (!activeScreenshots.length) return;
+      lightboxGallery = activeScreenshots;
+      lightboxIndex = startIndex;
+      updateLightboxView();
       document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function openSingleLightbox(src, caption) {
+      lightboxGallery = [{ src, caption }];
+      lightboxIndex = 0;
+      updateLightboxView();
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function updateLightboxView() {
+      const item = lightboxGallery[lightboxIndex];
+      if (!item) return;
+
+      document.getElementById('lightbox-img').src = item.src;
+      document.getElementById('lightbox-caption').textContent = item.caption || 'Pratinjau Tampilan';
+
+      const prevBtn = document.getElementById('lightbox-prev-btn');
+      const nextBtn = document.getElementById('lightbox-next-btn');
+      const counter = document.getElementById('lightbox-counter');
+
+      if (lightboxGallery.length > 1) {
+        prevBtn.classList.remove('hidden');
+        nextBtn.classList.remove('hidden');
+        counter.textContent = `${lightboxIndex + 1} / ${lightboxGallery.length}`;
+        counter.classList.remove('hidden');
+      } else {
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        counter.classList.add('hidden');
+      }
+    }
+
+    function stepLightbox(step) {
+      if (lightboxGallery.length <= 1) return;
+      lightboxIndex = (lightboxIndex + step + lightboxGallery.length) % lightboxGallery.length;
+      updateLightboxView();
     }
 
     function closeLightbox() {
@@ -811,7 +1085,16 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
+      const modalOpen = !document.getElementById('lightbox-modal').classList.contains('hidden');
+      if (e.key === 'Escape' && modalOpen) {
+        closeLightbox();
+      } else if (e.key === 'ArrowRight') {
+        if (modalOpen) stepLightbox(1);
+        else if (!document.getElementById('detail-view').classList.contains('hidden')) changeScreenshotSlide(1);
+      } else if (e.key === 'ArrowLeft') {
+        if (modalOpen) stepLightbox(-1);
+        else if (!document.getElementById('detail-view').classList.contains('hidden')) changeScreenshotSlide(-1);
+      }
     });
 
     // Navigasi Detail Proyek
@@ -823,6 +1106,10 @@
       document.getElementById('detail-features-heading').textContent = isKewarganegaraan
         ? 'Poin Utama'
         : 'Fitur & Poin Utama';
+
+      document.getElementById('detail-tech-heading').textContent = isKewarganegaraan
+        ? 'Fokus'
+        : 'Teknologi & Tools';
 
       const tabFeatures = document.getElementById('detail-tab-features');
       if (tabFeatures) {
@@ -848,6 +1135,11 @@
           <img src="${proj.logoImg}" alt="${proj.title}" class="w-full h-full object-cover z-10" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
           ${detailFallback}
         `;
+      } else if (proj.fallbackType === 'queue') {
+        coverBox.style.backgroundColor = proj.coverBg || '#121212';
+        coverBox.style.borderColor = 'var(--line)';
+        coverBox.className = 'rs-cover-art w-24 h-24 sm:w-28 sm:h-28 rounded-xl shrink-0 overflow-hidden border';
+        coverBox.innerHTML = QUEUE_LOGO_SVG;
       } else {
         coverBox.style.backgroundColor = '';
         coverBox.style.borderColor = '';
@@ -855,25 +1147,23 @@
         coverBox.textContent = proj.icon;
       }
 
-      // Render Screenshot jika tersedia
-      const hasScreenshots = Array.isArray(proj.screenshots) && proj.screenshots.length > 0;
+      // Render Screenshot / Cuplikan jika tersedia
+      activeScreenshots = Array.isArray(proj.screenshots) ? proj.screenshots : [];
+      currentSlideIndex = 0;
+      const hasScreenshots = activeScreenshots.length > 0;
       const screenshotsSection = document.getElementById('sec-screenshot-proyek');
       const tabScreenshots = document.getElementById('detail-tab-screenshots');
+
+      document.getElementById('detail-screenshots-eyebrow').textContent = proj.screenshotsEyebrow || 'ANTARMUKA APLIKASI';
+      document.getElementById('detail-screenshots-heading').textContent = proj.screenshotsHeading || 'Pratinjau Tampilan';
+      if (tabScreenshots) {
+        tabScreenshots.textContent = proj.screenshotsHeading || 'Pratinjau Tampilan';
+      }
 
       if (hasScreenshots) {
         screenshotsSection.classList.remove('hidden');
         if (tabScreenshots) tabScreenshots.classList.remove('hidden');
-        document.getElementById('detail-screenshots-grid').innerHTML = proj.screenshots.map(ss => `
-          <figure class="space-y-2">
-            <div class="screenshot-frame" onclick="openLightbox('${ss.src}', '${ss.caption.replace(/'/g, "\\'")}')">
-              <img src="${ss.src}" alt="${ss.caption}" class="w-full h-auto block">
-            </div>
-            <figcaption class="text-xs flex items-center justify-between gap-2" style="color: var(--muted);">
-              <span>${ss.caption}</span>
-              <span style="color: var(--cyan);">Perbesar ⤢</span>
-            </figcaption>
-          </figure>
-        `).join('');
+        renderScreenshotCarousel();
       } else {
         screenshotsSection.classList.add('hidden');
         if (tabScreenshots) tabScreenshots.classList.add('hidden');
